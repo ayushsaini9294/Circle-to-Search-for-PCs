@@ -5,15 +5,22 @@
   "scripts": {
     "format": "prettier --write \"src/**/*.js\" \"src/**/*.html\" \"manifest.json\"",
     "lint": "eslint \"src/**/*.js\"",
-    "build": "node scripts/build.js"
+    "build": "node scripts/build.js",
+    "test:metrics": "node tests/extension_metrics.js"
   },
-  "keywords": ["chrome-extension", "google-lens", "ai", "vision"],
+  "keywords": [
+    "chrome-extension",
+    "google-lens",
+    "ai",
+    "vision"
+  ],
   "author": "",
   "license": "MIT",
   "devDependencies": {
+    "archiver": "^7.0.0",
+    "dotenv": "^16.4.1",
     "eslint": "^8.56.0",
     "prettier": "^3.2.4",
-    "archiver": "^7.0.0",
-    "dotenv": "^16.4.1"
+    "puppeteer": "^22.15.0"
   }
 }

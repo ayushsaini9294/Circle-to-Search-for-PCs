@@ -59,6 +59,9 @@
     const rect={x:Math.min(x0,e.clientX),y:Math.min(y0,e.clientY),width:Math.abs(e.clientX-x0),height:Math.abs(e.clientY-y0)};
     cleanup();
     if(rect.width<5||rect.height<5) return;
+    window.__vsCropStart = performance.now();
+    console.log(`[METRICS] Interaction step: Drag-to-select completed.`);
+    console.log(`[METRICS] Message passed: CAPTURE_SCREEN (1/2 async events in content script)`);
     chrome.runtime.sendMessage({type:"CAPTURE_SCREEN"}, r => {
       if(chrome.runtime.lastError||!r?.screenshot) return toast("❌ Screenshot failed.");
       crop(r.screenshot, rect);
@@ -71,7 +74,7 @@
     window.removeEventListener("mousemove", onMove);
     window.removeEventListener("mouseup",   onUp);
     window.removeEventListener("keydown",   onKey);
-    overlay.remove();
+    requestAnimationFrame(() => overlay.remove());
     window.__selectionActive=false;
   }
 
@@ -80,11 +83,19 @@
     const img = new Image();
     img.src = dataUrl;
     img.onload = () => {
+      const renderStart = performance.now();
       const s = window.devicePixelRatio||1;
       const c = document.createElement("canvas");
       c.width=rect.width*s; c.height=rect.height*s;
       c.getContext("2d").drawImage(img, rect.x*s, rect.y*s, rect.width*s, rect.height*s, 0, 0, c.width, c.height);
-      showCard(c.toDataURL("image/png"));
+      const cropped = c.toDataURL("image/png");
+      const cropTime = performance.now() - renderStart;
+      const totalTime = performance.now() - window.__vsCropStart;
+      const payloadSize = Math.round(cropped.length * 0.75 / 1024);
+      console.log(`[METRICS] Image processing time (crop & render preview): ${cropTime.toFixed(2)}ms`);
+      console.log(`[METRICS] Total capture workflow time: ${totalTime.toFixed(2)}ms`);
+      console.log(`[METRICS] Image Payload Size: ${payloadSize} KB`);
+      showCard(cropped);
     };
     img.onerror = () => toast("❌ Failed to process screenshot.");
   }
@@ -190,8 +201,10 @@
     body.appendChild(searchBtn);
 
     card.appendChild(body);
-    document.body.appendChild(card);
-    setTimeout(() => inputEl.focus(), 100);
+    requestAnimationFrame(() => {
+      document.body.appendChild(card);
+      setTimeout(() => inputEl.focus(), 50);
+    });
   }
 
   // ── Upload to Google Lens → new tab with results already loaded ────────────
@@ -224,6 +237,7 @@
     card.style.position="fixed";
     card.appendChild(loadOverlay);
 
+    console.log(`[METRICS] Message passed: SEARCH_LENS (2/2 async events in content script)`);
     chrome.runtime.sendMessage({type:"SEARCH_LENS", image:cropped, text:promptText}, (res) => {
       loadOverlay.remove();
       if(res?.error) {
@@ -239,8 +253,12 @@
           borderRadius:"18px"
         });
         successOverlay.textContent="✅ Results opened in new tab";
-        card.appendChild(successOverlay);
-        setTimeout(()=>card.remove(), 1200);
+        requestAnimationFrame(() => {
+          card.appendChild(successOverlay);
+          setTimeout(() => {
+            requestAnimationFrame(() => card.remove());
+          }, 1200);
+        });
       }
     });
   }
