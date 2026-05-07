@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.npm/
+
+# Build outputs
+dist/
+
+# macOS
+.DS_Store
+
+# Editor directories and files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+DOCUMENTATION.md
+
+# Extension build outputs
+*.zip
+*.crx
+
+# Agent / AI local files
+.agent/

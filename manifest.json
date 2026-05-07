@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Vision Select",
+  "short_name": "Vision",
+  "description": "Select any area of your browser and search it instantly with Google Lens.",
+  "version": "1.0.0",
+
+  "permissions": ["activeTab", "scripting", "tabs", "storage"],
+
+  "host_permissions": [
+    "https://lens.google.com/*",
+    "https://www.google.com/*"
+  ],
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  },
+
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Vision Select",
+    "default_icon": {
+      "16":  "assets/icons/icon16.png",
+      "48":  "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+
+  "background": { "service_worker": "src/background.js" },
+
+  "icons": {
+    "16":  "assets/icons/icon16.png",
+    "48":  "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  }
+}

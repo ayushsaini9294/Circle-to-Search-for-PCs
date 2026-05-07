@@ -1,0 +1,19 @@
+{
+  "name": "vision-select",
+  "version": "1.0.0",
+  "description": "Select any area of your browser and search it instantly with Google Lens.",
+  "scripts": {
+    "format": "prettier --write \"src/**/*.js\" \"src/**/*.html\" \"manifest.json\"",
+    "lint": "eslint \"src/**/*.js\"",
+    "build": "node scripts/build.js"
+  },
+  "keywords": ["chrome-extension", "google-lens", "ai", "vision"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.4",
+    "archiver": "^7.0.0",
+    "dotenv": "^16.4.1"
+  }
+}
