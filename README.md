@@ -12,19 +12,20 @@ It even supports multimodal queries—you can draw a selection on your screen, t
 - **Quick Action Chips**: One-click buttons for common tasks like "What is this?", "Where to buy?", and "Read the text".
 - **Zero Friction**: The extension builds the image payload locally and uploads it directly to the Lens results page, saving you clicks.
 
-## 🚀 Installation (for Users)
+## 🚀 Installation
 
-### From Chrome Web Store
-*(Link to Chrome Web Store goes here once published)*
+### Microsoft Edge
+*(Edge Add-ons link coming soon)*
 
-### Manual Installation (Developer Mode)
+### Chrome, Brave, Edge, Opera, Vivaldi (manual install, free)
 
-1. Download or clone this repository to your computer.
-2. Open Chrome and navigate to `chrome://extensions`.
-3. Enable **Developer mode** using the toggle in the top right corner.
-4. Click the **Load unpacked** button.
-5. Select the `vision-extension` folder.
-6. The extension is now installed! Pin it to your toolbar for quick access.
+1. Go to the [Releases](https://github.com/ayushsaini9294/Circle-to-Search-for-PCs/releases) page and download `vision-select.zip`.
+2. Unzip it to a folder you'll keep.
+3. Open your browser's extensions page:
+   - Chrome: `chrome://extensions` · Brave: `brave://extensions` · Edge: `edge://extensions` · Opera: `opera://extensions`
+4. Turn on **Developer mode**.
+5. Click **Load unpacked** and select the unzipped folder (the one containing `manifest.json`).
+6. Pin Vision Select to your toolbar.
 
 ## 💡 How to Use
 
@@ -49,6 +50,8 @@ This extension is built with vanilla JavaScript and follows Manifest V3 standard
 - All image cropping is done locally inside your browser.
 - The extension does not collect, store, or transmit your screenshots to any third-party servers other than Google Lens itself when you explicitly click "Search".
 - There is no tracking or analytics embedded in this extension.
+
+See the full [Privacy Policy](PRIVACY.md).
 
 ## 📜 License
 
